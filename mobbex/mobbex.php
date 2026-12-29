@@ -382,7 +382,8 @@ class Mobbex extends PaymentModule
         try {
             // Process refund
             $result = \Mobbex\Api::request([
-                'uri'    => 'https://api.mobbex.com/p/operations/' . $trans['payment_id'] . '/refund',
+                // Relative to \Mobbex\Api::$apiUrl, which already holds the host and /p/
+                'uri'    => 'operations/' . $trans['payment_id'] . '/refund',
                 'method' => 'POST',
                 'body'   => ['total' => $order->getTotalPaid()],
             ]);
@@ -640,7 +641,7 @@ class Mobbex extends PaymentModule
                 $this->helper->addAsset('https://res.mobbex.com/js/sdk/mobbex@1.1.0.js');
 
             if (Config::$settings['embed'])
-                $this->helper->addAsset('https://api.mobbex.com/p/embed/1.2.0/lib.js');
+                $this->helper->addAsset(\Mobbex\Api::getBaseUrl() . '/p/embed/1.2.0/lib.js');
         }
 
         // Product list pages
