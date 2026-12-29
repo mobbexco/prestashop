@@ -8,3 +8,5 @@
 /.claude
 /mobbex/vendor
 /mobbex/composer.lock
+
+.codegraph/
